@@ -1,0 +1,35 @@
+# Searching Algorithm (ANY 01)
+    - Quick Sort
+    - Merge Sort
+    - Bubble Sort
+    - Selection Sort
+
+# Sorting Algorithm (ANY 01)
+    - Binary Search
+    - Linear Search
+
+# phone number combination pattern
+    - https://www.geeksforgeeks.org/iterative-letter-combinations-of-a-phone-number/
+
+# anagram checker
+    - https://www.geeksforgeeks.org/javascript-program-to-check-whether-two-strings-are-anagram-of-each-other/
+
+# pair of socks problem
+    - https://646634.medium.com/how-to-solve-hackerrankss-sock-merchant-problem-javascript-664c9e929d58
+    
+# Fabonai series
+# sum of series
+# Calculate Factorial
+# Find unique in array or remove duplication
+# palindrome checker
+# reverse a string
+#  Print numbers from 1 to N, but for multiples of 3, print "Fizz," for multiples of 5, print "Buzz," and for multiples of both 3 and 5, print "FizzBuzz."
+
+# Given an array of integers, find two numbers such that they add up to a specific target.
+# Reverse a singly linked list.
+# Given a string containing only parentheses, determine if the input string is valid (i.e., all parentheses are closed in the correct order).
+
+# Given a string, find the length of the longest substring without repeating characters.
+
+# Solution of the some above problems in JS
+- https://chat.openai.com/share/f18db198-3637-43f5-b45c-9f3a4001d3f1
