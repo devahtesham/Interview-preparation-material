@@ -22,7 +22,9 @@
 16. Context API
 17. Custom Hooks
 18. Barrel Approach of import and export of components
-
+19. Suspense and fallback
+20. Higher Order Components 
+21. Custom hooks
 
 18. Redux(Simple/toolkit)
     - Why redux?
@@ -46,6 +48,7 @@
 
 
 
+
 # HOOKS
 1. useState()
     - 1st method is directly update the state for eg:- setState([...state, newState])
@@ -65,4 +68,3 @@
 6. React.memo()
 7. useCallback()
 8. useMemo()
-9. 

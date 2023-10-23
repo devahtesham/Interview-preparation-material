@@ -59,3 +59,4 @@
     - for reference:- https://blog.logrocket.com/custom-events-in-javascript-a-complete-guide/#:~:text=A%20custom%20event%20can%20be%20created%20using%20the%20CustomEvent%20constructor,one%20using%20the%20Event%20constructor.
 
 38. Debouncing VS Throttling
+39. promise.all VS Promise.allSettled

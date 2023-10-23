@@ -10,4 +10,4 @@
 # There is an issue in React that styling is not scoped in React.
 # In ReactJS we dont target or update actual DOM directly (as we do in JS), we update the Virtual DOM, then     Virtual DOM update real DOM by comparing previous and new snapshot
 
-# redux Core men states 
+# Custom Hooks are the alternative of Higher Order Components
