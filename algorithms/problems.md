@@ -33,3 +33,5 @@
 
 # Solution of the some above problems in JS
 - https://chat.openai.com/share/f18db198-3637-43f5-b45c-9f3a4001d3f1
+
+# Two sum algorithm (sum any any of the two sumbers from an array which result a target number)
