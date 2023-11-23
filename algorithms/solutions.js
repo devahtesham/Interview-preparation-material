@@ -60,30 +60,102 @@ const quickSort = (array) => {
     return [...quickSort(left), pivot, ...quickSort(right)]
 }
 
+// let unsortedArray = [10, 40, 30, 20, 50, 70, 90, 80, 60]
+// let sortedArray = quickSort(unsortedArray);
+// console.log('sortedArray', sortedArray)
+// console.log('unsortedArray', unsortedArray)
 
-// function quickSort(arr) {
-//     if (arr.length <= 1) {
-//         return arr; // Base case: an array with 0 or 1 element is already sorted
-//     }
+/*
+PHONE NUMBER LETTER COMBINATION PROBLEM
 
-//     const pivot = arr[Math.floor(Math.random() * arr.length)]; // Choose a random pivot
-//     const left = [];
-//     const right = [];
+// INPUT:- 23
+// OUTPUT:- [ad,ae,af,bd,be,bf,cd,ce,cf]
 
-//     for (const element of arr) {
-//         if (element < pivot) {
-//             left.push(element);
-//         } else if (element > pivot) {
-//             right.push(element);
-//         }
-//         // Elements equal to the pivot are ignored, as they are already in their correct positions
-//     }
+*/
 
-//     return [...quickSort(left), pivot, ...quickSort(right)];
+
+const showCombinations = (digits)=>{
+    if (digits.length === 0){
+        return []
+    }
+
+    // START: if i want not to return empty array if the digits include 0 or 1 with combination of 2-9 number, only gives the valid number combination for eg:- "20" , in this case only combination 2 will be return
+        if(digits.includes('0')){
+            digits = digits.replace('0','')
+        }
+
+        if(digits.includes('1')){
+            digits = digits.replace('1','')
+        }
+    // END: if i want not to return empty array if the digits include 0 or 1 with combination of 2-9 number, only gives the valid number combination for eg:- "20" , in this case only combination 2 will be return
+    
+
+    let dictionary = {
+        "2":"abc",
+        "3":"def",
+        "4":"ghi",
+        "5":"jkl",
+        "6":"mno",
+        "7":"pqrs",
+        "8":"tuv",
+        "9":"wxyz",
+    }
+
+    let finalCombination = ['']
+    
+    for(let digit of digits){
+        let letters = dictionary[digit];
+        if (!letters){
+            return []
+        }
+        let updatedCombination = [];
+
+        for(let combination of finalCombination){
+            for(let letter of letters){
+                updatedCombination.push(combination+letter)
+            }
+            finalCombination = updatedCombination
+        }
+
+    }
+
+    return finalCombination
+
+}
+
+
+// Example usage:
+// const result = showCombinations('23');
+// console.log(result);
+
+
+/*
+FIND ANAGRAM OR NOT:
+    - the trick is sort and compare
+*/
+
+const isAnagram = (str1,str2)=>{
+    if (str1.length !== str2.length ){
+        return false
+    }
+
+    str1 = str1.split('').sort();
+    str2 = str2.split('').sort();
+
+    // we can't compare arrays directly as they are reference types,so another way of converting these into strings and then compare
+    if (str1.toString() !== str2.toString()){
+        return false
+    }
+    return true
+    
+    
+}
+// let ans = isAnagram('a gentleman','elegant man');
+// if (ans){
+//     console.log('ANAGRAM DONE')
+// }else{
+//     console.log('NOT ANAGRAM')
+
 // }
 
-let unsortedArray = [10, 40, 30, 20, 50, 70, 90, 80, 60]
-let sortedArray = quickSort(unsortedArray);
-console.log('sortedArray', sortedArray)
-console.log('unsortedArray', unsortedArray)
 
