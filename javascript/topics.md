@@ -60,3 +60,4 @@
 
 38. Debouncing VS Throttling
 39. promise.all VS Promise.allSettled
+40. hashmap and its implementation, application

@@ -14,10 +14,13 @@
 # anagram checker
     - https://www.geeksforgeeks.org/javascript-program-to-check-whether-two-strings-are-anagram-of-each-other/
 
+# Hashmap , find the occurence, uniqueness of elements in an array problem using hashmap
+
 # pair of socks problem
     - https://646634.medium.com/how-to-solve-hackerrankss-sock-merchant-problem-javascript-664c9e929d58
     
 # Fabonai series
+    - https://www.programiz.com/javascript/examples/fibonacci-series
 # sum of series
 # Calculate Factorial
 # Find unique in array or remove duplication
