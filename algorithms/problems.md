@@ -28,7 +28,7 @@
 # reverse a string
 #  Print numbers from 1 to N, but for multiples of 3, print "Fizz," for multiples of 5, print "Buzz," and for multiples of both 3 and 5, print "FizzBuzz."
 
-# Given an array of integers, find two numbers such that they add up to a specific target.
+# Given an array of integers, find two numbers such that they add up to a specific target.(TWO SUM)
 # Reverse a singly linked list.
 # Given a string containing only parentheses, determine if the input string is valid (i.e., all parentheses are closed in the correct order).
 

@@ -183,7 +183,7 @@ nums.forEach(element => {
     }
 })
 
-console.log(myObj)
+// console.log(myObj)
 let pairs = 0
 for (let key in myObj) {
     if (myObj[key] % 2 === 0) {
@@ -232,7 +232,7 @@ const printFibonacciSeries = (totalValues)=>{
     let n2 = 1;
     let nextTerm;
     for(let i=0; i<totalValues; i++){
-        console.log(n1)
+        // console.log(n1)
         nextTerm = n1+n2
         n1 = n2
         n2 = nextTerm;
@@ -242,5 +242,140 @@ printFibonacciSeries(4)
 
 // ============================= =================== ======================
 
+/*
+SUM OF SERIES 
+    - sum of the upto n terms
+*/
+const sumOfSeries = (n)=>{
+    let sum = 0;
+    for(let i=0; i<=n; i++){
+        sum+=i
+    }
+    return sum
 
+}
+// let ans = sumOfSeries(10);
+// console.log('ans:- ',ans)
+
+/*
+    FACTORIAL:-
+        - using iterative approach'
+        - using recursion
+*/
+
+const factorial = (n)=>{
+   
+    
+    // Approach 1:-
+    // let factorial = 1;
+    // for(let i = 1; i<=n; i++){
+    //     factorial*=i
+    // }
+    // return factorial
+
+    // Approach 2:- 
+    if (n==0){
+        return 1
+    }else{
+        return n*factorial(n-1)
+    }
+}
+
+// let ans = factorial(5);
+// console.log(ans)
+
+/*
+FIND UNIQUE ELEMENTS IN ARRAY/REMOVE DUPLICATES IN AN ARRAY
+    - to find unique elements in an array, hash map approach is best
+*/
+
+const findUniqueElements = (array)=>{
+    let numMapObj = {};
+    let unique=[];
+
+    array.forEach((num)=>{
+        if(!numMapObj[num]){
+            numMapObj[num] = 1
+        }else{
+            numMapObj[num]++
+        }
+    })
+    
+    for(let key in numMapObj){
+
+        // for getting elements that are unique(present only one time)
+        if(numMapObj[key] < 2){
+            unique.push(numMapObj[key])
+        }
+        // unique.push(key)            // for the array after removing duplications as Set() does
+
+    }
+    // console.log(unique)
+
+}
+
+
+// findUniqueElements([1,3,2,1,2,2,5,6,5])
+
+/*
+PALINDROME CHECKER:
+*/
+
+const palindromeChecker = (inputStr)=>{
+    let customInputStr = "";
+    for(let i=inputStr.length-1; i>=0; i--){
+        customInputStr+=inputStr[i]
+    }
+
+    return inputStr === customInputStr
+
+}
+// let ans = palindromeChecker("civic");
+// console.log(ans)
+
+/*
+PROBLEM:-
+    Print numbers from 1 to N, 
+    but for multiples of 3, print "Fizz,"
+    for multiples of 5, print "Buzz," 
+    and for multiples of both 3 and 5, print "FizzBuzz.
+*/
+
+const printFizzBuzz = (n)=>{
+    for(let i=1; i<=n; i++){
+        if(i % 3 === 0){
+            console.log("Fizz")
+        }else if(i % 5 === 0){
+            console.log("Buzz")
+        }else{
+            console.log(i)
+        }
+    }
+
+}
+// printFizzBuzz(10)
+
+/*
+PROBLEM:- 
+    - Given an array of integers,find two numbers such that they add up to a specific target
+*/
+
+const getTwoSum = (array,target)=>{
+    // [2, 7, 11, 15]
+    let sumNum=[]
+    for(let i=0; i<array.length; i++){
+        for(let j = 1; j<array.length; j++){
+            // console.log("array[i]:- ",array[i])
+            // console.log('array[j]:- ',array[j])
+            if(array[i]+array[j] === target){
+                sumNum = [array[i],array[j]]
+            }
+        }
+    }
+
+    return sumNum
+}
+
+let ans = getTwoSum([2, 7, 11, 15],26)
+console.log('ans',ans)
 
