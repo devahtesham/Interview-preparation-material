@@ -1,8 +1,20 @@
+================= catching start: 
 Web Caching and & their types: 
-    https://chat.openai.com/share/e14f97bc-4d39-4e4d-a4c3-2062c6f8fb2e
+    for ref:- https://chat.openai.com/share/e14f97bc-4d39-4e4d-a4c3-2062c6f8fb2e
+    for ref:- https://nitropack.io/blog/post/web-caching-beginners-guide
 
-# Find the answers of the following
-1.⁠ ⁠difference between single and multi threaded? Is javascript single or multithreaded?
+conclusion:- 
+   If there is no catching, the following problems will occur
+1. Server is responible to handle all indivisual request, it is ok for 10 but not for 10k simultaneously
+2. for repeated visitors, the browser need to download all the files again and again, which is totally wastage of bandwith
+3. servers are far away, it requires time to data travel which cause slow down. 
+
+Catching:- 
+ It is a techinque of serving web resorces to client without hitting origin server every time. From the very first time http request send to server and response comes back to client from the server, but next time for the same resource request will not be reached to server it goes to web cache( which lies b/w client and origin server) and that web cache serves resources to client, Through this we can improve our performance and load times.
+================= catching end: 
+
+Q) Find the answers of the following
+ 1.⁠ ⁠difference between single and multi threaded? Is javascript single or multithreaded?
  2.⁠ ⁠array searching question and complexity of loop
  3.⁠ ⁠headers in API
  4.⁠ ⁠cookies in detail?
@@ -12,3 +24,4 @@ Web Caching and & their types:
  5.⁠ ⁠after applying binary search, what is the time compexity difference as compared to linear search
  6.⁠ ⁠event queue and event loop
  7.⁠ ⁠Time complexity in detail
+ 8. what is CDN ? 
