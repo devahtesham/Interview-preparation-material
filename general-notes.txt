@@ -1,2 +1,14 @@
 Web Caching and & their types: 
     https://chat.openai.com/share/e14f97bc-4d39-4e4d-a4c3-2062c6f8fb2e
+
+# Find the answers of the following
+1.⁠ ⁠difference between single and multi threaded? Is javascript single or multithreaded?
+ 2.⁠ ⁠array searching question and complexity of loop
+ 3.⁠ ⁠headers in API
+ 4.⁠ ⁠cookies in detail?
+	- how to set
+	- how to set expiry
+	- if server want to take a decesion on the behalf of this, is it accessible on server
+ 5.⁠ ⁠after applying binary search, what is the time compexity difference as compared to linear search
+ 6.⁠ ⁠event queue and event loop
+ 7.⁠ ⁠Time complexity in detail
