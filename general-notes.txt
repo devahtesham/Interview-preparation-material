@@ -25,3 +25,4 @@ Q) Find the answers of the following
  6.⁠ ⁠event queue and event loop
  7.⁠ ⁠Time complexity in detail
  8. what is CDN ? 
+9. What are microfrontends?
