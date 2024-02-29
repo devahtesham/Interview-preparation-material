@@ -18,6 +18,7 @@ Q) Find the answers of the following
  2.⁠ ⁠array searching question and complexity of loop
  3.⁠ ⁠headers in API
  4.⁠ ⁠cookies in detail?
+https://www.cloudflare.com/en-gb/learning/privacy/what-are-cookies/
 	- how to set
 	- how to set expiry
 	- if server want to take a decesion on the behalf of this, is it accessible on server
