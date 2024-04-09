@@ -16,8 +16,8 @@ Catching:-
 Q) Find the answers of the following
  1.⁠ ⁠difference between single and multi threaded? Is javascript single or multithreaded?
  2.⁠ ⁠array searching question and complexity of loop
- 3.⁠ ⁠headers in API
- 4.⁠ ⁠cookies in detail?
+ 3.⁠ ⁠headers in API? https://chat.openai.com/c/4f0b59bd-070f-44d5-848a-e8e7d73e9705
+ 4.⁠ ⁠cookies in detail? https://chat.openai.com/c/765df295-c715-43d7-bc07-e3e4ee7c5336
 https://www.cloudflare.com/en-gb/learning/privacy/what-are-cookies/
 	- how to set
 	- how to set expiry
