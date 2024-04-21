@@ -207,10 +207,17 @@ nums.forEach(element => {
 })
 
 // console.log(myObj)
-let pairs = 0
-for (let key in myObj) {
-    if (myObj[key] % 2 === 0) {
-        pairs += 1
+// check whose values are unique 
+for (let key in hashMapObj){
+    if(hashMapObj[key] === 1){
+        console.log(key);
+    }
+}
+
+// check which values are duplicate
+for (let key in hashMapObj){
+    if(hashMapObj[key] !== 1){
+        console.log(key);
     }
 }
 // console.log(pairs)
