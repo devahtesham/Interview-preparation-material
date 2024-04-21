@@ -1,12 +1,12 @@
 # Searching Algorithm (ANY 01)
+    - Binary Search
+    - Linear Search
+
+# Sorting Algorithm (ANY 01)
     - Quick Sort
     - Merge Sort
     - Bubble Sort
     - Selection Sort
-
-# Sorting Algorithm (ANY 01)
-    - Binary Search
-    - Linear Search
 
 # phone number combination pattern
     - https://www.geeksforgeeks.org/iterative-letter-combinations-of-a-phone-number/
