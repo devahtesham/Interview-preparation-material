@@ -66,6 +66,29 @@ const quickSort = (array) => {
 // console.log('sortedArray', sortedArray)
 // console.log('unsortedArray', unsortedArray)
 
+/*
+BUBBLE Sort:- 
+    - check the first two digits, if they are not in correct order then they will be swap
+    - inner loop run j < arr.length - 1 - i due to optimiziation . because on every iteration of outer loop the largest element already got sorted 
+*/
+function BubbleSort(array) {
+
+    for (let i = 0; i <= array.length - 1; i++) {
+        for (let j = 0; j <= array.length - 1 - i; j++) {
+            if (array[j] > array[j + 1]) {
+                let temp;
+                temp = array[j]
+                array[j] = array[j + 1]
+                array[j + 1] = temp
+            }
+        }
+    }
+    return array
+
+}
+// console.log(BubbleSort([1, 3, 7, 5, 8, 2, 6, 4, 10, 9]));
+
+
 
 // ========================== ========================== =========================
 /*
