@@ -27,3 +27,8 @@ https://www.cloudflare.com/en-gb/learning/privacy/what-are-cookies/
  7.⁠ ⁠Time complexity in detail
  8. what is CDN ? 
 9. What are Frontend Architectures?
+
+10. What is Lexical Scoping in JS ?
+A) Lexical scoping is about how the variable and functions accessed based on the location where it is defined in the code structore. It has two types 
+    1. global scope
+    2. block scope
