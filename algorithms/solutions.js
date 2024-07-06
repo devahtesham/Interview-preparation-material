@@ -197,29 +197,29 @@ let nums = [1, 2, 3, 2, 1, 3, 4, 4, 5, 1, 1];
 let myObj = {};
 // let unique = []
 
-nums.forEach(element => {
-    if (!myObj[element]) {
-        myObj[element] = 1
-        // unique.push(element)
-    } else {
-        myObj[element]++
-    }
-})
+// nums.forEach(element => {
+//     if (!myObj[element]) {
+//         myObj[element] = 1
+//         // unique.push(element)
+//     } else {
+//         myObj[element]++
+//     }
+// })
 
 // console.log(myObj)
 // check whose values are unique 
-for (let key in hashMapObj){
-    if(hashMapObj[key] === 1){
-        console.log(key);
-    }
-}
+// for (let key in hashMapObj) {
+//     if (hashMapObj[key] === 1) {
+//         // console.log(key);
+//     }
+// }
 
 // check which values are duplicate
-for (let key in hashMapObj){
-    if(hashMapObj[key] !== 1){
-        console.log(key);
-    }
-}
+// for (let key in hashMapObj) {
+//     if (hashMapObj[key] !== 1) {
+//         // console.log(key);
+//     }
+// }
 // console.log(pairs)
 
 
@@ -233,22 +233,22 @@ let assumingSocks = [1, 2, 3, 2, 1, 3, 4, 4, 5, 1, 1];
 let socksMappingObj = {};
 // let unique = []
 
-assumingSocks.forEach(element => {
-    if (!socksMappingObj[element]) {
-        socksMappingObj[element] = 1
-        // unique.push(element)
-    } else {
-        socksMappingObj[element]++
-    }
-})
+// assumingSocks.forEach(element => {
+//     if (!socksMappingObj[element]) {
+//         socksMappingObj[element] = 1
+//         // unique.push(element)
+//     } else {
+//         socksMappingObj[element]++
+//     }
+// })
 
 // console.log(socksMappingObj)
-let socksPair = 0
-for (let key in socksMappingObj) {
-    if (socksMappingObj[key] % 2 === 0) {
-        socksPair += 1
-    }
-}
+// let socksPair = 0
+// for (let key in socksMappingObj) {
+//     if (socksMappingObj[key] % 2 === 0) {
+//         socksPair += 1
+//     }
+// }
 // console.log(socksPair)
 
 // ============================ ================ =========================
@@ -257,13 +257,13 @@ FIBONACCI SERIES:-
     - sum of left two values to get the right one for eg:- 0, 1, 1, 2, 3, 5, 8, 13, 21 ...
 */
 
-const printFibonacciSeries = (totalValues)=>{
+const printFibonacciSeries = (totalValues) => {
     let n1 = 0;
     let n2 = 1;
     let nextTerm;
-    for(let i=0; i<totalValues; i++){
+    for (let i = 0; i < totalValues; i++) {
         // console.log(n1)
-        nextTerm = n1+n2
+        nextTerm = n1 + n2
         n1 = n2
         n2 = nextTerm;
     }
@@ -276,10 +276,10 @@ printFibonacciSeries(4)
 SUM OF SERIES 
     - sum of the upto n terms
 */
-const sumOfSeries = (n)=>{
+const sumOfSeries = (n) => {
     let sum = 0;
-    for(let i=0; i<=n; i++){
-        sum+=i
+    for (let i = 0; i <= n; i++) {
+        sum += i
     }
     return sum
 
@@ -293,9 +293,9 @@ const sumOfSeries = (n)=>{
         - using recursion
 */
 
-const factorial = (n)=>{
-   
-    
+const factorial = (n) => {
+
+
     // Approach 1:-
     // let factorial = 1;
     // for(let i = 1; i<=n; i++){
@@ -304,10 +304,10 @@ const factorial = (n)=>{
     // return factorial
 
     // Approach 2:- 
-    if (n==0){
+    if (n == 0) {
         return 1
-    }else{
-        return n*factorial(n-1)
+    } else {
+        return n * factorial(n - 1)
     }
 }
 
@@ -319,22 +319,22 @@ FIND UNIQUE ELEMENTS IN ARRAY/REMOVE DUPLICATES IN AN ARRAY
     - to find unique elements in an array, hash map approach is best
 */
 
-const findUniqueElements = (array)=>{
+const findUniqueElements = (array) => {
     let numMapObj = {};
-    let unique=[];
+    let unique = [];
 
-    array.forEach((num)=>{
-        if(!numMapObj[num]){
+    array.forEach((num) => {
+        if (!numMapObj[num]) {
             numMapObj[num] = 1
-        }else{
+        } else {
             numMapObj[num]++
         }
     })
-    
-    for(let key in numMapObj){
+
+    for (let key in numMapObj) {
 
         // for getting elements that are unique(present only one time)
-        if(numMapObj[key] < 2){
+        if (numMapObj[key] < 2) {
             unique.push(numMapObj[key])
         }
         // unique.push(key)            // for the array after removing duplications as Set() does
@@ -351,10 +351,10 @@ const findUniqueElements = (array)=>{
 PALINDROME CHECKER:
 */
 
-const palindromeChecker = (inputStr)=>{
+const palindromeChecker = (inputStr) => {
     let customInputStr = "";
-    for(let i=inputStr.length-1; i>=0; i--){
-        customInputStr+=inputStr[i]
+    for (let i = inputStr.length - 1; i >= 0; i--) {
+        customInputStr += inputStr[i]
     }
 
     return inputStr === customInputStr
@@ -371,13 +371,13 @@ PROBLEM:-
     and for multiples of both 3 and 5, print "FizzBuzz.
 */
 
-const printFizzBuzz = (n)=>{
-    for(let i=1; i<=n; i++){
-        if(i % 3 === 0){
+const printFizzBuzz = (n) => {
+    for (let i = 1; i <= n; i++) {
+        if (i % 3 === 0) {
             console.log("Fizz")
-        }else if(i % 5 === 0){
+        } else if (i % 5 === 0) {
             console.log("Buzz")
-        }else{
+        } else {
             console.log(i)
         }
     }
@@ -390,15 +390,15 @@ PROBLEM:-
     - Given an array of integers,find two numbers such that they add up to a specific target
 */
 
-const getTwoSum = (array,target)=>{
+const getTwoSum = (array, target) => {
     // [2, 7, 11, 15]
-    let sumNum=[]
-    for(let i=0; i<array.length; i++){
-        for(let j = 1; j<array.length; j++){
+    let sumNum = []
+    for (let i = 0; i < array.length; i++) {
+        for (let j = 1; j < array.length; j++) {
             // console.log("array[i]:- ",array[i])
             // console.log('array[j]:- ',array[j])
-            if(array[i]+array[j] === target){
-                sumNum = [array[i],array[j]]
+            if (array[i] + array[j] === target) {
+                sumNum = [array[i], array[j]]
             }
         }
     }
@@ -406,6 +406,44 @@ const getTwoSum = (array,target)=>{
     return sumNum
 }
 
-let ans = getTwoSum([2, 7, 11, 15],26)
-console.log('ans',ans)
+let ans = getTwoSum([2, 7, 11, 15], 26)
+// console.log('ans',ans)
 
+/*
+PROBLEM:- 
+    - word break/string decomposition. In this type of problem, you are given a string and a set of substrings, and you need to determine if the string can be segmented into a sequence of one or more of the given substrings.
+
+    - input: "baseball",[a,b,c,a,ba,base,bal, ball]
+*/
+
+const segmentString = (string, substringArr) => {
+    let result = []
+    const strWord = [string];
+    const substrArr = Array.from(new Set(substringArr)).sort((a, b) => b.length - a.length);
+
+    ;
+
+    strWord.forEach((word) => {
+        let tempWord = word
+        let parts = [];
+
+        substrArr.forEach((substr) => {
+            if (tempWord.includes(substr)) {
+                tempWord = tempWord.replace(substr, "");
+                parts.push(substr)
+            }
+        })
+
+        if(!tempWord){
+            result.push(...parts)
+        }
+
+    })
+
+    return result.join(',')
+
+
+
+}
+const segments = segmentString("baseball", ['a', 'b', 'c', 'a', 'ba', 'base', 'bal', 'ball'])
+console.log('[segments]',segments);

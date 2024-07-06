@@ -43,4 +43,4 @@
 # Two Sum and Three Sum Array Problem
 # Remove Duplicates from an array
 # Moves all zeros at the end
-# 
+# word break/string decomposition. In this type of problem, you are given a string and a set of substrings, and you need to determine if the string can be segmented into a sequence of one or more of the given substrings.
