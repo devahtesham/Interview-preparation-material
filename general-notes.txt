@@ -32,3 +32,28 @@ https://www.cloudflare.com/en-gb/learning/privacy/what-are-cookies/
 A) Lexical scoping is about how the variable and functions accessed based on the location where it is defined in the code structore. It has two types 
     1. global scope
     2. block scope
+
+
+Q) What are the ways through which we can make our app load time much faster and make his performance better ?
+1 - Compression
+Compress files and minimize data size before transmission to reduce network load.
+
+2 - Selective Rendering/Windowing
+Display only visible elements to optimize rendering performance. For example, in a dynamic list, only render visible items.
+
+3 - Modular Architecture with Code Splitting
+Split a bigger application bundle into multiple smaller bundles for efficient loading.
+
+4 - Priority-Based Loading
+Prioritize essential/critical resources and visible (or above-the-fold) content for a better user experience.
+
+5 - Pre-loading
+Fetch resources in advance before they are requested to improve loading speed.
+
+7 - Pre-fetching
+Proactively fetch or cache resources that are likely to be needed soon.
+
+8 - Dynamic Imports
+Load code modules dynamically based on user actions to optimize the initial loading times.
+
+9. lazyloade images and reduce sizes of the image

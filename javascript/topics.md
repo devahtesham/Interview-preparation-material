@@ -58,6 +58,8 @@
 37. Create our own Custom Event in JS
     - for reference:- https://blog.logrocket.com/custom-events-in-javascript-a-complete-guide/#:~:text=A%20custom%20event%20can%20be%20created%20using%20the%20CustomEvent%20constructor,one%20using%20the%20Event%20constructor.
 
-38. Debouncing VS Throttling
+38. Debouncing VS Throttling        
+https://medium.com/@bs903944/debounce-and-throttling-what-they-are-and-when-to-use-them-eadd272fe0be
+
 39. promise.all VS Promise.allSettled
 40. hashmap and its implementation, application
