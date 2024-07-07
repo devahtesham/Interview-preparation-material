@@ -390,23 +390,42 @@ PROBLEM:-
     - Given an array of integers,find two numbers such that they add up to a specific target
 */
 
-const getTwoSum = (array, target) => {
-    // [2, 7, 11, 15]
-    let sumNum = []
-    for (let i = 0; i < array.length; i++) {
-        for (let j = 1; j < array.length; j++) {
-            // console.log("array[i]:- ",array[i])
-            // console.log('array[j]:- ',array[j])
-            if (array[i] + array[j] === target) {
-                sumNum = [array[i], array[j]]
-            }
+
+const getTwoSum = () => {
+    const target = 14;
+    const arr = [10, 2, 3, 8, 6];
+
+    // APPROACH:01 brute force approach (not optimized) (n^2 time complexity)
+    // for (let i = 0; i < arr.length; i++) {
+    //     for (let j = 0; j < arr.length; j++) {
+    //         if(arr[i] + arr[j] === target){
+    //             console.log("present");
+    //             return [i,j]  
+    //         }
+    //     }
+    // }
+
+
+    /*
+    APPROACH: 02 using hashmap, first we check what number we required that add upto arr[i] that gets the target num like arr[i] + ? = target.
+    so, to do this, i subtract arr[i] from target and then check if the resultant value is present in a hashmap or not, if it is not present (ideally first time)
+    so we set this array value : index in the hashmap. If it is present so we return the arr[i] value index and the index from the hashmap. By storing value in a hashmap we can optimize this from n^2 to n complexity. 
+    */
+    for (let i = 0; i < arr.length; i++) {
+        let secondVal = target - arr[i]
+
+        if (hashMap[secondVal] === undefined) {
+            hashMap[arr[i]] = i
+        } else {
+            return [i, hashMap[secondVal]]
         }
     }
 
-    return sumNum
-}
 
-let ans = getTwoSum([2, 7, 11, 15], 26)
+}
+// console.log(getTwoSum());
+
+// let ans = getTwoSum([2, 7, 11, 15], 26)
 // console.log('ans',ans)
 
 /*
@@ -434,7 +453,7 @@ const segmentString = (string, substringArr) => {
             }
         })
 
-        if(!tempWord){
+        if (!tempWord) {
             result.push(...parts)
         }
 
@@ -446,4 +465,24 @@ const segmentString = (string, substringArr) => {
 
 }
 const segments = segmentString("baseball", ['a', 'b', 'c', 'a', 'ba', 'base', 'bal', 'ball'])
-console.log('[segments]',segments);
+// console.log('[segments]',segments);
+
+
+/*
+PROBLEM:- 
+    we have an array , which need to be reverse but not using any built in method(such as reverse) or not by taking any temporary variable
+    - remember one thing, when we dont allow to store value anywhere(just lime in this case we dont allow to take a temop variable to store value), we must use two pointer approach.
+    - we set the start(arr[start_element]) and end (arr[last_element]), and move the start to the end and end to the start.
+*/
+
+const reverseArr = () => {
+    let array = [15, 10, 6, 4, 3, 1];
+
+    for (let start = 0, end = array.length - 1; start < end; start++, end--){
+        [array[start],array[end]] = [array[end],array[start]]
+    }
+
+    return array
+}
+
+console.log(reverseArr());

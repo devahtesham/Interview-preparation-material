@@ -1,11 +1,11 @@
 # Searching Algorithm (ANY 01)
-    - Binary Search
-    - Linear Search
+    - Binary Search    O(logn)
+    - Linear Search    O(n)
 
 # Sorting Algorithm (ANY 01)
     - Quick Sort
     - Merge Sort
-    - Bubble Sort
+    - Bubble Sort       O(n ^ 2)
     - Selection Sort
 
 # phone number combination pattern
@@ -44,3 +44,5 @@
 # Remove Duplicates from an array
 # Moves all zeros at the end
 # word break/string decomposition. In this type of problem, you are given a string and a set of substrings, and you need to determine if the string can be segmented into a sequence of one or more of the given substrings.
+# check the input number is integer or float .
+# reverse array not using reverse method or not taking any temporary variables 
