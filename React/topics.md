@@ -71,4 +71,8 @@
 
 9. what is the difference between useEffect() and useLayoutEffect().
 A) Both the hook sare used to perform side effects whjen the component mount to the dom.useEffect() run when the component mount and browser screen has updated. it is useful for task like data fetching, or subscribing an event.
-useLayoutEffect() run when the component mount but before the browser screen gets updated. it is useful for task like target DOM elements before the screen gets updated 
+useLayoutEffect() run when the component mount but before the browser screen gets updated. it is useful for task like target DOM elements before the screen gets updated
+
+
+
+Hooks refernce:- https://github.com/devahtesham/Complex-Hooks-ReactJS
