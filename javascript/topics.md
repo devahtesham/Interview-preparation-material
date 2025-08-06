@@ -46,7 +46,7 @@
 30. modules (import and export)
 31. spread vs Rest
 32. why [] !== [] ? 
-33. Events
+33. Events and event propogation
     - phases of event and its flow
     - bubbling
     - capturing
