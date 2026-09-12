@@ -76,3 +76,60 @@ behaviorSubject.next(2);
 // Late subscriber: 2   <- then future values too
 ------------------------------
 
+shareReplay:- 
+=> if you are subscribing same HTTP call on 3 places so that http call occur 3 times to get the same data which is unnecessary calls happenning. So we use .pipe( shareReplay(1) ) which means cach and send the last emit value to every subscriber . This is a best example of Subject Observable (which produces multicast).
+
+--------------------
+// Before shareReplay
+const data$ = this.http.get('/api/todos');
+
+data$.subscribe((res) => console.log('Subscriber A:', res)); // HTTP call #1
+data$.subscribe((res) => console.log('Subscriber B:', res)); // HTTP call #2
+data$.subscribe((res) => console.log('Subscriber C:', res)); // HTTP call #3
+
+-----------------------------------
+
+--------------------------------------
+// After shareReplay
+import { shareReplay } from 'rxjs/operators';
+
+const data$ = this.http.get('/api/todos').pipe(
+  shareReplay(1) // cache and replay the last 1 emitted value
+);
+
+data$.subscribe((res) => console.log('Subscriber A:', res)); // triggers the HTTP call
+data$.subscribe((res) => console.log('Subscriber B:', res)); // reuses the same result — no new HTTP call!
+-------------------------------------
+
+forkJoin():-
+In this operator , we take an array of Observables and single subscribe for all of us just like Promise.all(). for eg we have 2 http calls Observable inside forkJoin() and one of us fails for some reson so the entire forkJoin() will not execute
+
+switchMap():-
+when we are working with reactive forms so this.field.valueChange return an observable which need to be subscribe() . in that for eg we want to make an api call as per search term . so on every keystroke http call observable gets subscribe which is not ideal since there are api calls on each keys . to prevent this we wil use 
+this.field.valueChange.pipe(swichMap(searchTerm)=> API call).subscribe()   this will cancel all the previous API calls and consider the last one
+
+this.field.valueChange:- 
+=> this will also return an observable . used to get the value changes on that specific field
+
+combineLatest([observable1,observable2]):-
+=> in this we can take two field valueChange observable to run some code the code on the behalf of both the field . for eg we check password and confirm password is same or not on valueChange
+
+debounceTime():
+=> used for debouncing while calling an API on search . eg
+this.field.valueChanges.pipe( debounceTime(1000) ).subscribe()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
