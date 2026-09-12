@@ -1,0 +1,78 @@
+RxJS:- 
+
+=> standalone liabrary for JS apps. a new way to handle async operations , events and data streams.
+=> It is not bind with angular but most of the angular building blocks (HttpClient , FormControl reactive forms , routing) all use Observable under the hood
+=> ngRx , state management liabrary for angulae internally uses the same RxJS
+=> using RxJS , when we subscribe any thing , we must unsubscribe it to prevent memory leak issues . http calls automatically unsubscribe after once but other thing such as routing , browser events etc
+=> Observable is something like which is continously emitting data , so if we want to read or use that data , we need to subscribe this Observable to get and use the data.
+=> when we want to store any Observable data in a variable , so place $ in the end of variable name for convention
+=> ways to create Observable
+    - basic observable          (obs$ = new Observable(value => value.next("something emitting")))
+    - of() operator             (complete Observable data return)
+    - from() operator           (one by one Observable data return)
+    - timer()                   (just like SetTimeOut() in JS)
+    - interval()                (just like SetInterval() in JS)
+
+=> Promise VS Observable Quick summary table (good to have ready verbally)
+	                            Promise	                                    Observable
+    * Values	                Single value	                              Stream (0, 1, or many)
+    * Execution	              Eager (runs immediately)	                  Lazy (runs on subscribe)
+    * Cancellable        	    No	                                        Yes (unsubscribe())
+    * Operators      	        No built-in operators	                      Rich operator library (map, switchMap, debounceTime, etc.)
+    * Native to JS          	Yes, built into the language	               No — needs a library (RxJS)
+    * Common Angular use      async/await, some newer APIs	               HttpClient, Router events, Reactive Forms, EventEmitter
+
+
+Rxjs Operators:- 
+operators used when we want to do some changes the data coming from an API for eg and then subscribe or send it to the component
+=> .pipe() , we use this when we want to apply any operator before subscribe. 
+=> filter()  ---> filter out from the streams of data, used inside .pipe()
+=> map()  ---> Modify the streams of data as per condition ,used inside .pipe()
+=> tap()  --> used to capture the original data . But if we used after any of the operator like filter() or map() . we will get the modified data. So it should use on the top most after API call.  
+=? take()  --> normally we use this in intervals , since interval will continue to infinite until we explicitily stop , so with this operator we say that we want to take 5 intervals for example. 
+
+
+Subject & BehaviourSubject:- 
+=> Subject is also an Observable but it has 1 producer shared by all subscriber
+
+Difference btw normal Observable and Subject :- 
+=> A plain Observable is single cast for each subscriber — every time someone subscribes, the producer logic runs again, independently, just for that subscriber and you will get the different result for each subscriber (eg Math.random)
+=> Subject is multi cast , every time someone subscribe, the same producer logic will be for all subscriber and you will get the same results for every subscriber
+
+Difference btw Subject & Behavioural Subject:- 
+=> In subject , there is no memory of the past. it only gives values to whoever is subscribed at the moment. If you subscribe after a value was already emitted, you get nothing
+
+---------------------
+import { Subject } from 'rxjs';
+
+const subject = new Subject<number>();
+
+subject.next(1); // emitted, but nobody is subscribed yet — lost forever
+
+subject.subscribe((val) => console.log('Late subscriber:', val));
+
+subject.next(2); // NOW this subscriber gets it
+
+// Output:
+// Late subscriber: 2
+---------------------------
+
+=> In BehaviouralSubject, it always remembers the most recent value, and the moment someone subscribes — even late — it immediately hands them.
+=> we can assign value at the time of initialization of BehaviouralSubject.  
+
+-------------------------
+import { BehaviorSubject } from 'rxjs';
+
+const behaviorSubject = new BehaviorSubject<number>(0); // must provide an initial value!
+
+behaviorSubject.next(1);
+
+behaviorSubject.subscribe((val) => console.log('Late subscriber:', val));
+
+behaviorSubject.next(2);
+
+// Output:
+// Late subscriber: 1   <- got the last value immediately on subscribe!
+// Late subscriber: 2   <- then future values too
+------------------------------
+
