@@ -118,7 +118,24 @@ debounceTime():
 => used for debouncing while calling an API on search . eg
 this.field.valueChanges.pipe( debounceTime(1000) ).subscribe()
 
+UNSUBSCRIBE COMPONENT:-
+=> To prevent memory leak issues , we need to unsubscribe those we subscribe. 
 
+1st Method:- 
+--> subscription: Subscription    		
+	using Subscription object from "rxjs" and store the whole subscribe line of code in this subscription property and inside ngOnDestroy() lifecycle method we unsubscribe this. But this method will work when you only have 1 subscription inside your component or service 
+
+2st Method:- 
+--> subscriptionList: Subscription[]
+using subscription list we can push all the subscribe Observables into this subscription property and unsubcribe all by looping over subscription property inside ngOnDestroy() lifecycle method
+
+3st Method:- take(1)
+we can use this method by using .pipe() when we are going to subscribe any Observable , so this will only subscribe at once 
+
+4st Method:- async pipe
+The moderrn approach is async pipe, where you are subscribing component or in service , you need to import "AsyncPipe" from 'rxjs' . Then you will create an empty observable and assign the API call Observable in it .  and in your html file you will use | async . Here we dont need to manually unsubscribe this . since AsyncPipe take care of this  . 
+for eg in loop 
+@for(user of apiUsers$ | async ; track user)
 
 
 
