@@ -2,3 +2,9 @@
   - ngOnInit is a lifecycle method and run when Angular sets their @Input() (parent to child data props) . On the other hand constructor run earlier so if we have any props coming from the parent component will not get it if we do the logic in constructor instead of ngOnInit
 
 - we use constructor for light weight operations like dependency injections. not the heavy logic .
+
+
+Optimization in Angular Apps:- 
+- use ChangeDetectionStrategy.OnPush 
+- lazy loading
+- Dynamic component loading
