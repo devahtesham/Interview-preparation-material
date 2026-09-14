@@ -4,6 +4,10 @@ RxJS:-
 => It is not bind with angular but most of the angular building blocks (HttpClient , FormControl reactive forms , routing) all use Observable under the hood
 => ngRx , state management liabrary for angulae internally uses the same RxJS
 => using RxJS , when we subscribe any thing , we must unsubscribe it to prevent memory leak issues . http calls automatically unsubscribe after once but other thing such as routing , browser events etc
+
+Observable:- 
+Observable is a way to handle asynchronous data streams in JS. 
+
 => Observable is something like which is continously emitting data , so if we want to read or use that data , we need to subscribe this Observable to get and use the data.
 => when we want to store any Observable data in a variable , so place $ in the end of variable name for convention
 => ways to create Observable
