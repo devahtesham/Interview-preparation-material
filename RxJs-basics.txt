@@ -112,7 +112,7 @@ this.field.valueChange:-
 => this will also return an observable . used to get the value changes on that specific field
 
 combineLatest([observable1,observable2]):-
-=> in this we can take two field valueChange observable to run some code the code on the behalf of both the field . for eg we check password and confirm password is same or not on valueChange
+=> this will take array of observables and create one combine Observable . It required that all observables place in their should emit their values at least once to run the combineLatest immediately, else it will wait for emitting the values
 
 debounceTime():
 => used for debouncing while calling an API on search . eg
@@ -133,9 +133,12 @@ using subscription list we can push all the subscribe Observables into this subs
 we can use this method by using .pipe() when we are going to subscribe any Observable , so this will only subscribe at once 
 
 4st Method:- async pipe
-The moderrn approach is async pipe, where you are subscribing component or in service , you need to import "AsyncPipe" from 'rxjs' . Then you will create an empty observable and assign the API call Observable in it .  and in your html file you will use | async . Here we dont need to manually unsubscribe this . since AsyncPipe take care of this  . 
+The moderrn approach is async pipe, where you are subscribing component or in service , you need to import "AsyncPipe" from 'rxjs' . Then you will create a plain observable and assign the API call Observable in it .  and in your html file you will use | async . Here we dont need to manually unsubscribe this . since AsyncPipe take care of this  . 
 for eg in loop 
 @for(user of apiUsers$ | async ; track user)
+
+
+
 
 
 
