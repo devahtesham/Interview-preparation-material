@@ -122,6 +122,10 @@ debounceTime():
 => used for debouncing while calling an API on search . eg
 this.field.valueChanges.pipe( debounceTime(1000) ).subscribe()
 
+distinctUntilChanged():
+=> If you type the same search text after debounceTime() so this will not fire since it is seeing the duplicate search text
+
+
 UNSUBSCRIBE COMPONENT:-
 => To prevent memory leak issues , we need to unsubscribe those we subscribe. 
 
