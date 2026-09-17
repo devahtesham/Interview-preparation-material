@@ -8,3 +8,18 @@ Optimization in Angular Apps:-
 - use ChangeDetectionStrategy.OnPush 
 - lazy loading
 - Dynamic component loading
+
+
+
+
+
+
+
+
+
+
+========================= INTERVIEW QUESTIONS TO STUDY =====================
+- What is defer keyword ?
+- what is zoneless angular ?
+- what is the difference between @Input and input property ?
+- what is the difference between @inject() and inject()?
