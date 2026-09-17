@@ -1,25 +1,85 @@
 => Why we are using ngOnInit() instead of constructor ?
   - ngOnInit is a lifecycle method and run when Angular sets their @Input() (parent to child data props) . On the other hand constructor run earlier so if we have any props coming from the parent component will not get it if we do the logic in constructor instead of ngOnInit
-
-- we use constructor for light weight operations like dependency injections. not the heavy logic .
+  - we use constructor for light weight operations like dependency injections. not the heavy logic .
 
 
 Optimization in Angular Apps:- 
-- use ChangeDetectionStrategy.OnPush 
 - lazy loading
 - Dynamic component loading
 
+What is zone js in Angular and why angular used this ?
+=> its an external third party library used by angular (bundled with Angular means we dont need to download it extrnally ) for track async operations to trigger Change Detection. The async task includes :
+- SetTimeout , SetInterval , Promises (eg:- .then , async/await)
+- HTTP requests (eg:- HttpClient)
+- DOM events (eg:- button clicks)
+
+whenver these tasks completed, zone,js inform angular and angular runs its change detection mechanism to update the UI if necessary. 
 
 
+Change Detection:- 
+=> it is a mechanism through which angular update the UI due to the detected changes by zonejs library .
+
+Change Detection strategies:- 
+1. default
+2. onPush
 
 
+How Change Detection Works in zone.js case(Angular older versions):- 
+=> In @Component({}) decorator there is a property changeDetection and it has two values (changeDetectionStrategy.default  , changeDetectionStrategy.onPush) . By default it will be changeDetectionStrategy.default which will automatically perform change detection mechanism so any async operation happens(like calling http calls , button click) will instant update the UI. But when i set changeDetectionStrategy.onPush , it will deactivate the automatic change detection and UI will not be updated anymore even variables are updated in the code but not the UI . In that case , we need to manually update the UI . for this case we will use ChangeDetectorRef service and call .detectChanges() method to manually enable the change detection . 
+
+Change Detection Types:- 
+1. KeyValueDiffers
+    when we have a simple property which have some type value and we just use this property in template by interpolation so this is KeyValueDiffers
+
+2. IterableDiffers
+    when we have a property which have some iterable value in it and we apply loop over this to render the UI . This looping called IterableDiffers
 
 
+After Angular 18+ , zoneless change detection has been introduced which means angular is not relying on zone.js for change detection . Instead it uses signals that automatically detect changes when any change happen in their values
 
+== How change detection works in zone.js way:- 
+Zone.js monkey-patches all async browser APIs — setTimeout, Promise, DOM events, XHR/fetch, etc. Whenever any of these fire, anywhere in your app, Zone.js intercepts it and tells Angular "something async just happened, better check everything."
+
+Angular then walks the entire component tree top-down, checking every component's bindings against their previous values (dirty checking), and updates the DOM wherever something changed.
+
+Trigger: any async event, even unrelated ones (a setTimeout in a totally different part of the app still triggers a full check).
+Scope: whole tree, every time, regardless of what actually changed.
+Knowledge of "what changed": none — it doesn't know in advance, so it just checks everything to find out.
+
+== How change detection works in zoneless way (Signals way):- 
+There's no monkey-patching and no automatic "async happened, check everything" trigger. Instead, Angular tracks dependencies explicitly through signals.
+
+When you read a signal inside a template (e.g. {{ user() }}), Angular records that this component depends on that signal. When the signal's value changes (.set() / .update()), Angular marks only that component (and the parent component path needed to reach it) as dirty. Change detection still walks from the root, but it skips any branch that has no dirty markers — no dependency changed, no reason to check it.
+=> we can optimize that approach further to use @Component({changeDetectionStrategy.onPush}) which will only check the child component when their @Input() props has changed
+
+
+=> One most important point is when any event binding(for eg: click event) triggers , it trigger Angular Change detection for the whole app 
+
+=> ANGULAR LIFECYCLE METHODS:- 
+1. ngOnChanges            // when any references changed in @Input() props
+2. ngOnInit               // when component creates. it will run after constructor
+3. ngDoCheck              // when any change detection happens and angular checked the component tree
+4. ngAfterContentInit
+5. ngAfterContentChecked
+6. ngAfterViewInit
+8. ngDestroy              // when the components remove from the DOM. mostly used to unsubscribe observables or cancel listeners, intervals etc
+
+
+DIRTY CHECKING:- 
+Dirty checking is a technique for detecting whether data has changed by comparing its current value against a previously stored value, rather than being explicitly notified of the change.
+
+The word "dirty" here means "modified since last checked" — like a "dirty" flag in file editors that shows unsaved changes.
+
+How it works conceptually
+Angular keeps a stored copy of what each template expression evaluated to last time it checked.
+On each change detection cycle, Angular re-evaluates every expression again.
+It compares the new value to the stored old value.
+If different → mark that binding "dirty" → update the DOM there, and store the new value for next time.
+If same → do nothing.
 
 
 ========================= INTERVIEW QUESTIONS TO STUDY =====================
-- What is defer keyword ?
+- What is defer keyword ? also need to study (https://www.geeksforgeeks.org/javascript/explain-asynchronous-vs-deferred-javascript/)
 - what is zoneless angular ?
 - what is the difference between @Input and input property ?
 - what is the difference between @inject() and inject()?
