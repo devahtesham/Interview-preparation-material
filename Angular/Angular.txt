@@ -56,7 +56,7 @@ When you read a signal inside a template (e.g. {{ user() }}), Angular records th
 => One most important point is when any event binding(for eg: click event) triggers , it trigger Angular Change detection for the whole app 
 
 => ANGULAR LIFECYCLE METHODS:- 
-1. ngOnChanges            // when any references changed in @Input() props
+1. ngOnChanges            // when @Input() values changes
 2. ngOnInit               // when component creates. it will run after constructor
 3. ngDoCheck              // when any change detection happens and angular checked the component tree
 4. ngAfterContentInit
@@ -77,6 +77,49 @@ It compares the new value to the stored old value.
 If different → mark that binding "dirty" → update the DOM there, and store the new value for next time.
 If same → do nothing.
 
+
+
+
+=> What is the difference b/w @Input() and new input() ?
+@Input():-
+Its a decorator based , used to get data from parent component . Note that the value it gets will be a plain TypeScript property and if we want to react or perform something on the change of that value , we will often use ngOnChanges() lifecycle method to react or perform any task upon this value change
+
+input():-
+On the other hand input() is a latest signal based replacement of @Input() . it is not a different syntax but its provide a reactive approach of getting value from a parent. Here the value i am getting from parent is not a simple TS property but it will be signal which means we can use computed() or effect() to react changes and this is more reliable approach bcz when this vaue changes , computed() automatically re-evaluates everty time when changes in this value . In zoneless angular where you are using signals  , we will recommend to use this. 
+
+=> What is the difference b/w @Inject() and new inject() ?
+=> Both are used for Dependency Injection , @Inject() is a classic way , and used for constructor parameter based Dependency Injection where on the other hand inject() used for function based dependency injection . 
+
+
+=> you know how to solve memory leak issues but How you identify that there is a memory leak issue in a running application ?
+Step 1 — "Reproduce "
+Find a repeatable workflow:
+Dashboard
+ ↓
+Orders
+ ↓
+Order Details
+ ↓
+Back
+ ↓
+Repeat
+Do it 10–20 times.
+
+Step 2 — Monitor memory
+Open Chrome DevTools → Memory → Heap Snapshot
+
+Take Snapshot 01 , repeat the workflow then take again snapshot 02 
+
+Step 3 — Compare
+- Look for 
+Component instances
+Subscriptions
+Event listeners
+Large arrays
+Large objects
+
+OR
+if simply memory size of multiple snapshot would eventually increasing continously by running or producing the same workflow again and again so it may be a memory leak
 
 ========================= INTERVIEW QUESTIONS TO STUDY =====================
 - What is defer keyword ? also need to study (https://www.geeksforgeeks.org/javascript/explain-asynchronous-vs-deferred-javascript/)
