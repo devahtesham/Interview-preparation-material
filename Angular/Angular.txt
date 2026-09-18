@@ -121,6 +121,9 @@ Large objects
 OR
 if simply memory size of multiple snapshot would eventually increasing continously by running or producing the same workflow again and again so it may be a memory leak
 
+Garbage Collector:- 
+when we create an object with some properties , this will create a reference in memory to store . As some point i will declare this object variable to null. so at that time the reference of this object in memory will lost and then garbage collector comes in and see that an unreferenced object is in memory so it will remove that object . 
+
 ========================= INTERVIEW QUESTIONS TO STUDY =====================
 - What is defer keyword ? also need to study (https://www.geeksforgeeks.org/javascript/explain-asynchronous-vs-deferred-javascript/)
 - what is zoneless angular ?
