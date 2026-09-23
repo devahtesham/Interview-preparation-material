@@ -1,3 +1,4 @@
 - standalone library that provides reactive state management solution and set of utilities to angular signals
 - when we are working with ngrx signal store , all the initial state properties automatically initialize as a signal and deep signal(a state property that have nested objects or arrays) in the background
 - ngrx signal store state is protected by default which means we can not call patch state or update the state outside the store for eg inside any component. If we want to , we need to explicitly tell inside signal store { protectedState: false }, 
+- event sourced approach of ngrx/signals ?

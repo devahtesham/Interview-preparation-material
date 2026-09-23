@@ -129,3 +129,6 @@ when we create an object with some properties , this will create a reference in 
 - what is zoneless angular ?
 - what is the difference between @Input and input property ?
 - what is the difference between @inject() and inject()?
+- virtual scrolling ?
+- service worker catching ?
+
