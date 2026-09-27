@@ -54,12 +54,13 @@
 
 34. Shallow copy VS Deep copy
 35. nullish coalescing
-36. Pure and impure function 
-37. Create our own Custom Event in JS
+36. Pure and impure function
+37. call, apply and bind 
+38. Create our own Custom Event in JS
     - for reference:- https://blog.logrocket.com/custom-events-in-javascript-a-complete-guide/#:~:text=A%20custom%20event%20can%20be%20created%20using%20the%20CustomEvent%20constructor,one%20using%20the%20Event%20constructor.
 
-38. Debouncing VS Throttling        
+39. Debouncing VS Throttling        
 https://medium.com/@bs903944/debounce-and-throttling-what-they-are-and-when-to-use-them-eadd272fe0be
 
-39. promise.all VS Promise.allSettled
-40. hashmap and its implementation, application
+40. promise.all VS Promise.allSettled
+41. hashmap and its implementation, application
