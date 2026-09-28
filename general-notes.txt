@@ -57,3 +57,8 @@ Proactively fetch or cache resources that are likely to be needed soon.
 Load code modules dynamically based on user actions to optimize the initial loading times.
 
 9. lazyloade images and reduce sizes of the image
+
+
+
+===============
+Difference b/w unknown and any in TS? and what is type narrowing?

@@ -73,6 +73,9 @@
 A) Both the hook sare used to perform side effects whjen the component mount to the dom.useEffect() run when the component mount and browser screen has updated. it is useful for task like data fetching, or subscribing an event.
 useLayoutEffect() run when the component mount but before the browser screen gets updated. it is useful for task like target DOM elements before the screen gets updated
 
-
+Q) what is meant by code splitting ? and how we can implement in ReactJS by using Suspence and React.lazy()
+Q) what is the use of useTransition() and useDeferredValue() in reactJS ?
+Q) what is meant by StrictMode in reactjs?
+Q) what is middleware in redux and why we need to use this ?
 
 Hooks refernce:- https://github.com/devahtesham/Complex-Hooks-ReactJS
