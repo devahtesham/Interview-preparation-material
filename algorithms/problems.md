@@ -46,3 +46,20 @@
 # word break/string decomposition. In this type of problem, you are given a string and a set of substrings, and you need to determine if the string can be segmented into a sequence of one or more of the given substrings.
 # check the input number is integer or float .
 # reverse array not using reverse method or not taking any temporary variables 
+
+
+
+- swap values without taking 3rd variable 
+- sort the array like odd , even items by not changing the order in the mix number of array
+- factorialCalculator — factorial calculation
+- firstNonRepeatingChar — first non-repeating character
+- fizzBuzz — FizzBuzz
+- isAnagram — anagram check (folder name is misspelled)
+- isPalindrome — palindrome check
+- isPrimeNumber — prime number check
+- isValidParenthesis — valid parentheses
+- lengthOfLongestSubstring — longest substring without repeating characters (sliding window)
+- longestValidParentheses — longest valid parentheses
+- longestValidParenthesesMulti — longest valid parentheses (multi)
+- reverseString — reverse a string
+- twoSum — two-sum
