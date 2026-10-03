@@ -157,6 +157,12 @@ const showCombinations = (digits) => {
 // ================================ ========================== ======================
 
 /*
+ANAGRAM:- a words that made by rearranging the alphabaets from another words and have diff meaning like (
+
+    silent ---> listen , 
+    Earth  ---> Heart
+    
+)
 FIND ANAGRAM OR NOT:
     - the trick is sort and compare
 */
@@ -195,24 +201,24 @@ HASHMAP:
 let nums = [1, 2, 3, 2, 1, 3, 4, 4, 5, 1, 1];
 // let newArray = new Set(nums)
 let myObj = {};
-// let unique = []
+let unique = []
 
-// nums.forEach(element => {
-//     if (!myObj[element]) {
-//         myObj[element] = 1
-//         // unique.push(element)
-//     } else {
-//         myObj[element]++
-//     }
-// })
+nums.forEach(element => {
+    if (!myObj[element]) {
+        myObj[element] = 1
+        // unique.push(element)
+    } else {
+        myObj[element]++
+    }
+})
 
 // console.log(myObj)
 // check whose values are unique 
-// for (let key in hashMapObj) {
-//     if (hashMapObj[key] === 1) {
-//         // console.log(key);
-//     }
-// }
+for (let key in hashMapObj) {
+    if (hashMapObj[key] === 1) {
+        // console.log(key);
+    }
+}
 
 // check which values are duplicate
 // for (let key in hashMapObj) {
@@ -226,30 +232,36 @@ let myObj = {};
 // ======================== ================================ ==========================
 /*
 SOCKS PROBLEM: FIND NUMBER OF PAIRS OF SOCKS;
+https://www.hackerrank.com/challenges/sock-merchant/problem
 
 */
-let assumingSocks = [1, 2, 3, 2, 1, 3, 4, 4, 5, 1, 1];
-// let newArray = new Set(nums)
-let socksMappingObj = {};
-// let unique = []
+function calculateMatchingPair() {
+    let socksColoursPile = [10, 20, 20, 10, 10, 30, 50, 10, 20];
 
-// assumingSocks.forEach(element => {
-//     if (!socksMappingObj[element]) {
-//         socksMappingObj[element] = 1
-//         // unique.push(element)
-//     } else {
-//         socksMappingObj[element]++
-//     }
-// })
+    let hashMap = {}
 
-// console.log(socksMappingObj)
-// let socksPair = 0
-// for (let key in socksMappingObj) {
-//     if (socksMappingObj[key] % 2 === 0) {
-//         socksPair += 1
-//     }
-// }
-// console.log(socksPair)
+    socksColoursPile.forEach((num) => {
+        if (hashMap[num] === undefined) {
+            hashMap[num] = 1
+        } else {
+            hashMap[num]++
+        }
+    })
+
+    let resultant = []
+
+    for (key in hashMap) {
+        resultant.push(Math.floor(hashMap[key] / 2))
+    }
+
+
+    return resultant.reduce((total, curr) => {
+        return total + curr
+    }, 0)
+}
+
+const ans = calculateMatchingPair()
+console.log('[ans]', ans)
 
 // ============================ ================ =========================
 /*
@@ -417,7 +429,7 @@ const getTwoSum = () => {
         if (hashMap[secondVal] === undefined) {
             hashMap[arr[i]] = i
         } else {
-            return [i, hashMap[secondVal]]
+            return [hashMap[secondVal], i]
         }
     }
 
@@ -430,41 +442,34 @@ const getTwoSum = () => {
 
 /*
 PROBLEM:- 
-    - word break/string decomposition. In this type of problem, you are given a string and a set of substrings, and you need to determine if the string can be segmented into a sequence of one or more of the given substrings.
+    - word break/string decomposition. In this type of problem, you are given a string and a set of substrings, and you need to determine if the string can be segmented into a sequence of one or more of the given substrings. (Dynamic programming problem)
 
     - input: "baseball",[a,b,c,a,ba,base,bal, ball]
 */
 
-const segmentString = (string, substringArr) => {
-    let result = []
-    const strWord = [string];
-    const substrArr = Array.from(new Set(substringArr)).sort((a, b) => b.length - a.length);
+function wordBreak(str, wordDict) {
+    const words = new Set(wordDict);
 
-    ;
+    const dp = new Array(str.length + 1).fill(false);
 
-    strWord.forEach((word) => {
-        let tempWord = word
-        let parts = [];
+    dp[0] = true;
 
-        substrArr.forEach((substr) => {
-            if (tempWord.includes(substr)) {
-                tempWord = tempWord.replace(substr, "");
-                parts.push(substr)
+    for (let i = 1; i <= str.length; i++) {
+
+        for (let j = 0; j < i; j++) {
+
+            const word = str.substring(j, i);
+
+            if (dp[j] && words.has(word)) {
+                dp[i] = true;
+                break;
             }
-        })
-
-        if (!tempWord) {
-            result.push(...parts)
         }
+    }
 
-    })
-
-    return result.join(',')
-
-
-
+    return dp[str.length];
 }
-const segments = segmentString("baseball", ['a', 'b', 'c', 'a', 'ba', 'base', 'bal', 'ball'])
+const segments = wordBreak("baseball", ['a', 'b', 'c', 'a', 'ba', 'base', 'bal', 'ball'])
 // console.log('[segments]',segments);
 
 
@@ -478,11 +483,148 @@ PROBLEM:-
 const reverseArr = () => {
     let array = [15, 10, 6, 4, 3, 1];
 
-    for (let start = 0, end = array.length - 1; start < end; start++, end--){
-        [array[start],array[end]] = [array[end],array[start]]
+    let start = 0;
+    let end = array.length - 1
+
+    while (start < end) {
+        [array[end], array[start]] = [array[start], array[end]]
+
+        start++
+        end--
     }
 
     return array
 }
 
 console.log(reverseArr());
+
+/*
+    Given a string, reverse the string and return the reversed string.
+    Input:"hello"
+    Output:"olleh"
+*/
+
+const myFunc = (str) => {
+    const array = str.split("");
+
+    let start = 0;
+    let end = array.length - 1;
+
+    while (start < end) {
+        [array[start], array[end]] = [array[end], array[start]];
+
+        start++;
+        end--;
+    }
+
+    return array.join("");
+};
+
+/*
+    Given two numeric variables, swap their values without using a third variable.
+    Input:
+        a = 10
+        b = 20
+
+    Output:
+        a = 20
+        b = 10
+*/
+
+const myFunc1 = (a, b) => {
+    a = a + b;
+    b = a - b;
+    a = a - b;
+
+    return [a, b];
+};
+
+console.log(myFunc1(10, 20));
+// [20, 10]
+
+
+/*
+    Given a number, determine whether it is an integer or a floating-point number.
+    Input:
+       10.5
+       10
+
+    Output:
+        "float"
+       "integer"
+*/
+
+
+const isFloat = (num) => {
+    // return num.toString().split('').includes(".")
+
+    return Number.isInteger(num) ? "Integer" : "Float"
+}
+const ans1 = isFloat(10.5)  // "float"
+console.log(ans1)
+
+
+/*
+    Given an integer, determine whether it is a prime number.
+    Input:
+       17
+       15
+
+    Output:
+        Prime
+        Not Prime
+*/
+
+
+const isPrime = (num) => {
+    
+    if(num < 2){
+        return "Not Prime"
+    }
+
+    for (let i = 2; i <= num / 2; i++) {
+        if(num % i === 0){
+            return "Not Prime"
+        }
+    }
+
+    return "Prime"
+
+}
+// const ans = isPrime(17)
+// console.log(ans)
+
+
+/*
+    Given an array of numbers, move all zeros to the end while maintaining the relative order of the non-zero elements.
+    Input:
+       [0, 1, 0, 3, 12]
+
+    Output:
+        [1, 3, 12, 0, 0]
+*/
+
+const moveZeroEnd = () => {
+    const array = [0, 1, 0, 3, 12]
+
+    for (let i = 0; i < array.length; i++){
+        for(let j = 0; j < array.length - 1 - i; j++){
+            if(array[j] === 0 && array[j+1] > 0){
+                let temp
+                temp = array[j]
+                array[j] = array[j+1]
+                array[j+1] = temp
+            }
+        }
+    }
+
+    return array
+
+}
+// const ans = moveZeroEnd()
+// console.log(ans)
+
+
+
+
+
