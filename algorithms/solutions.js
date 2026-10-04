@@ -626,5 +626,294 @@ const moveZeroEnd = () => {
 
 
 
+/*
+    Given an array of integers, rearrange it so that all odd numbers appear before all even numbers.
+    The relative order of the odd numbers and the relative order of the even numbers must remain unchanged.
+    
+    Input:
+       [2, 5, 8, 1, 4, 7, 6]
 
+    Output:
+        [5, 1, 7, 2, 8, 4, 6]
+*/
+
+
+const oddEvenArrangement = () => {
+    const array = [2, 5, 8, 1, 4, 7, 6]
+
+    // --------- APPROACH : 01 (when you are not allowed to take new arrays, then you would go with bubble sort)
+
+    // for (let i = 0; i < array.length; i++) {
+    //     for (j = 0; j < array.length -1 - i; j++) {
+    //         if (array[j] % 2 === 0 && array[j + 1] % 2 !== 0) {
+    //             let temp
+    //             temp = array[j]
+    //             array[j] = array[j + 1]
+    //             array[j + 1] = temp
+    //         }
+
+    //     }
+    // }
+    // return array
+
+    let odd = []
+    let even = []
+
+    array.forEach((num) => {
+        if (num % 2 === 0) {
+            even.push(num)
+        }else{
+            odd.push(num)
+        }
+    })
+
+    return [...odd,...even]
+
+
+    // --------- APPROACH : 02
+}
+// [5, 1, 7, 2, 8, 4, 6]
+// const ans = oddEvenArrangement()
+// console.log('[ans]', ans)
+
+
+/*
+    First Non-Repeating Character
+
+    Given a string, find the first character that occurs exactly once.
+    If no such character exists, return null.
+    
+    Input:
+       "swiss"
+       "aabbcc"
+
+    Output:
+        "w"
+        null
+*/
+
+const getFirstNonRepeatingChar = (str) => {
+    const hashMap = {}
+
+    for (let i = 0; i < str.length; i++){
+        if(hashMap[str[i]] === undefined){
+            hashMap[str[i]] = 1
+        }else{
+            hashMap[str[i]]++
+        }
+    }
+
+    for(let key in hashMap){
+        if(hashMap[key] === 1){
+            return key
+        }
+    }
+
+    return null
+}
+
+// const ans = getFirstNonRepeatingChar("swiss")
+// console.log('[ans]', ans)
+
+
+/*
+    Flatten Array
+
+    Given a nested array containing numbers and other arrays, flatten it into a single-level array.
+    
+    Input:
+      [1, [2, 3], [4, [5, 6]]]
+
+    Output:
+        [1, 2, 3, 4, 5, 6]
+*/
+
+const flatArray = (array) => {
+    const result = []
+
+    for (let i = 0; i < array.length; i++){
+
+        if(Array.isArray(array[i])){
+            result.push(...flatArray(array[i]))
+        }else{
+            result.push(array[i])
+        }
+    }
+
+    return result
+}
+
+// const ans = flatArray([1, [2, 3], [4, [5, 6]]])
+// console.log('[ans]', ans)
+
+
+/*
+    Valid Parentheses
+
+    Given a string containing (), {}, and [], determine whether the brackets are valid.
+    A valid string must have correctly matched and correctly ordered opening and closing brackets.
+    
+    Input:
+      "()()"
+      "())"
+
+    Output:
+       true
+       false
+*/
+
+const validParenthesis = (str) => {
+    const stack = []
+    for (let i = 0; i < str.length; i++){
+        if(str[i] === "("){
+            stack.push(str[i])
+        }else if(str[i] === ")"){
+            if(stack.length === 0){
+                return false
+            }
+
+            stack.pop()
+        }
+    }
+
+    return stack.length === 0
+
+
+
+}
+
+// const ans = validParenthesis("(())")
+// console.log('[ans]', ans)
+
+
+/*
+    Longest Substring Without Repeating Characters OR Sliding Window + Set technique.
+
+    Given a string, find the length of the longest substring that contains no repeated characters.
+    
+    Input:
+        "abcabcbb"
+        "bbbbb"
+        "pwwkew"
+
+    Output:
+       3
+       1
+       3
+
+    ----------------------------------------------
+       CORE IDEA:- 
+
+        left                 right
+            ↓                      ↓
+            p  w  w  k  e  w
+
+        For "pwwkew":
+
+        step:01
+            p
+            Set = {p}
+            length = 1
+
+        step:02
+            pw
+            Set = {p, w}
+            length = 2
+
+        step:03
+            p w w
+                ↑
+                duplicate
+
+        w already exists in the Set.
+        So we move left forward and remove characters until the duplicate is gone.
+        Remove p:
+
+        Set = {w,w}
+        left → index 1
+
+        But w is still present, so remove the old w:
+        et = {w}
+        left → index 1
+
+        Step 4
+        Add k:
+        Set = {w, k}
+
+        Step 5
+        Add e:
+        Set = {w, k, e}
+
+        Step 6
+        Another w appears:
+        Remove from the left:
+        Now the wondow Set ={k e w}
+
+*/
+
+const longestSubStr = (str) => {
+    let substrArray = []
+    let left = 0
+    let maxLength = 0
+
+    for (let right = 0; right < str.length; right++) {
+        while (substrArray.includes(str[right])) {
+            substrArray.splice(substrArray[left], 1)
+            left++
+        }
+
+        substrArray.push(str[right])
+        maxLength = Math.max(maxLength, right - left + 1)
+    }
+
+    return maxLength
+
+}
+
+// const ans = longestSubStr("pwwkew")
+// console.log('[ans]', ans)
+
+
+/*
+    longest contiguous valid parentheses substring.
+
+    Given a string containing only ( and ), find the length of the longest contiguous substring containing valid parentheses.
+    
+    Input:
+      "(()"
+      ")()())"
+
+    Output:
+        2
+        4
+
+    CORE IDEA:- 
+    - if we want contigous substring length of parenthesis (not just tell the parenthesis is valid or not ) , we will store the index of input parenthesis string instead of actual character . we take -1 in stack as a reference point . After pop() for eg in case of ")()"  array will be empty at first so at that point we can store the index to create a new reference point 
+*/
+
+const longestValidParenthesisSubstr = (str) => {
+    const stack = [-1]
+    let maxLength = 0
+
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] === '(') {
+            stack.push(i)
+        } else {
+            stack.pop()
+
+            if(stack.length === 0){
+                stack.push(i)
+            }else{
+                const currentLength = i - stack[stack.length -1]
+                maxLength = Math.max(maxLength, currentLength)
+            }
+        }
+    }
+
+    return maxLength
+
+}
+
+// const ans = longestValidParenthesisSubstr("()(()")
+// console.log('[ans]', ans)
 
