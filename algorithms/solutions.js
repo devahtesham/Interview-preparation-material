@@ -639,7 +639,7 @@ const moveZeroEnd = () => {
 
 
 const oddEvenArrangement = () => {
-    const array = [2, 5, 8, 1, 4, 7, 6]
+    const array =   
 
     // --------- APPROACH : 01 (when you are not allowed to take new arrays, then you would go with bubble sort)
 
@@ -852,17 +852,17 @@ const validParenthesis = (str) => {
 */
 
 const longestSubStr = (str) => {
-    let substrArray = []
     let left = 0
     let maxLength = 0
+    let window = new Set()
 
     for (let right = 0; right < str.length; right++) {
-        while (substrArray.includes(str[right])) {
-            substrArray.splice(substrArray[left], 1)
+        while (window.has(str[right])) {
+            window.delete(str[left])
             left++
         }
 
-        substrArray.push(str[right])
+        window.add(str[right])
         maxLength = Math.max(maxLength, right - left + 1)
     }
 
@@ -916,4 +916,323 @@ const longestValidParenthesisSubstr = (str) => {
 
 // const ans = longestValidParenthesisSubstr("()(()")
 // console.log('[ans]', ans)
+
+
+
+
+/*
+    Find the Intersection of Two Arrays
+    Write a JavaScript program to find the intersection of two arrays (elements that are common in both arrays) without using built-in functions like filter or includes.
+    Input Example:
+    arr1 = [1, 2, 2, 3, 4]
+    arr2 = [2, 3, 5]
+    Expected Output:
+    [2, 3]
+*/
+
+
+const getIntersectedItems = () => {
+    const arr1 = [1, 2, 2, 3, 4]
+    const arr2 = [2, 3, 5,3]
+
+    const resultant = []
+
+    const hashMap = {}
+
+    for(const num of arr1){
+        hashMap[num] = true
+    }
+
+
+    for (let i = 0; i < arr2.length; i++){
+        if(hashMap[arr2[i]] && resultant.indexOf(arr2[i]) === -1){
+            resultant.push(arr2[i])
+        }
+    }
+
+
+    return resultant
+
+}
+
+// const ans = getIntersectedItems()
+// console.log('[ans]', ans)
+
+
+/*
+    Rearrange Array in Alternating Positive and Negative Numbers
+    Write a JavaScript program to rearrange an array such that positive and negative numbers alternate, maintaining their relative order. If either positive or negative numbers are fewer, they should appear at the end.
+    Input Example:
+    arr = [1, 2, -1, -2, -3, 3]
+    Expected Output:
+    [1, -1, 2, -2, 3, -3]
+*/
+
+
+
+const displayAlternate = () => {
+
+    // [1, -1, 2, -2, 3, -3]
+    const arr = [1, 2, 4, -1, -2, -3, 3]
+    const positive = []
+    const negative = []
+    const final = []
+
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] < 0) {
+            negative.push(arr[i])
+        } else {
+            positive.push(arr[i])
+        }
+    }
+
+    let i = 0
+    let j = 0
+
+    while (i < positive.length && j < negative.length) {
+        final.push(positive[i])
+        final.push(negative[j])
+
+        i++
+        j++
+    }
+
+    // for remaining positive 
+
+    while (i < positive.length) {
+        final.push(positive[i])
+        i++
+    }
+
+
+    // for remaining negative 
+
+    while (j < negative.length) {
+        final.push(negative[j])
+        j++
+    }
+
+    return final
+}
+
+console.log(displayAlternate())
+
+
+
+/* 
+    Find the First Non-Repeating Element
+    Write a JavaScript program to find the first element in an array that does not repeat.
+    Input Example:
+    arr = [4, 5, 1, 2, 0, 4, 1, 2]
+    Expected Output:
+    5
+
+*/
+
+const firstNonRepeatChar = () => {
+    const arr = [4, 5, 1, 2, 0, 4, 1, 2]
+    const hashMap = {}
+
+    for (let i = 0; i < arr.length; i++) {
+        if (hashMap[arr[i]] === undefined) {
+            hashMap[arr[i]] = 1
+        } else {
+            hashMap[arr[i]]++
+        }
+    }
+
+    for(num of arr){
+        if(hashMap[num] === 1){
+            return num
+        }
+    }
+
+}
+
+console.log(firstNonRepeatChar())
+
+
+
+/* 
+   Partition Array Around a Pivot
+    Write a JavaScript program to partition an array around a pivot such that all elements smaller than the pivot appear before it, and all elements greater than or equal to the pivot appear after it.
+    Input Example:
+    arr = [9, 12, 3, 5, 14, 10, 10]
+    pivot = 10
+    Expected Output:
+    [9, 3, 5, 10, 10, 12, 14]
+
+*/
+
+const structureArray = () => {
+    const arr = [9, 12, 3, 5, 14, 10, 10]
+    const pivot = 10
+    const left = []
+    const middle = []
+    const right = []
+
+    arr.forEach((num) => {
+        if (num < pivot) {
+            left.push(num)
+        } else if(num === pivot) {
+            middle.push(pivot)
+        }else{
+            right.push(num)
+        }
+    })
+
+    return [...left, ...middle, ...right]
+}
+
+console.log(structureArray())
+
+
+/* 
+   Find the Largest Element in an Array
+    Write a JavaScript program to find the largest element in an array.
+    Input Example:
+    arr = [1, 3, 7, 0, 5]
+    Expected Output: 7
+
+*/
+
+const largestElement = () => {
+    const arr = [1, 3, 7, 0, 5,20 ]
+    let largest = arr[0]
+
+    for (let i = 0; i < arr.length; i++){
+        if(arr[i] > largest){
+            largest = arr[i]
+        }
+    }
+
+    return largest                            
+
+
+}
+
+console.log(largestElement())
+
+/* 
+   Find the Second Largest Element in an Array
+    Write a JavaScript program to find the second largest element in an array.
+    Input Example:
+    arr = [1, 3, 7, 0, 5]
+    Expected Output: 5
+
+    arr= [20, 5, 15, 10]
+    Expected Output: 15
+
+
+*/
+const secondLargestElement = () => {
+    const arr = [20, 5, 15, 10]
+    let largest = arr[0]
+    let secondLargest = arr[1]
+
+
+    for (let i = 1; i < arr.length; i++) {
+        if (arr[i] > largest) {
+            secondLargest = largest
+            largest = arr[i]
+        }else if(arr[i] > secondLargest){
+            secondLargest = arr[i]
+            
+        }
+    }
+
+    return secondLargest
+
+
+}
+
+console.log(secondLargestElement())
+
+
+/*
+
+Find the Kth Largest Element
+Write a JavaScript program to find the Kth largest element in an array.
+Input Example:
+arr = [7, 10, 4, 3, 20, 15]
+k = 4
+
+Output: 7
+
+*/
+
+const kLargestElement = () => {
+    const arr = [7, 10, 4, 3, 20, 15]
+    const k = 4
+
+    arr.sort((a,b)=>b-a)
+
+    return arr[k-1]
+}
+
+console.log(kLargestElement())
+
+
+/*
+    Merge Two Sorted Arrays in Sorted Order
+    Write a JavaScript program to merge two sorted arrays into one sorted array without using any built-in functions.
+    Input Example:
+    arr1 = [1, 3, 5]
+    arr2 = [2, 4, 6]
+    Expected Output:
+    [1, 2, 3, 4, 5, 6]
+
+*/
+
+const mergeSortedArray = () => {
+    const arr1 = [1, 3, 5]
+    const arr2 = [2, 4, 6]
+    const final = []
+
+    let i = 0;
+    let j = 0
+
+    while (i < arr1.length && j < arr2.length){
+        final.push(arr1[i])
+        final.push(arr2[j])
+
+        i++
+        j++
+    }
+
+    return final
+
+}
+
+console.log(mergeSortedArray())
+
+
+/*
+    Find Missing Number in an Array
+    Write a JavaScript program to find the missing number in an array containing n distinct integers from 1 to n + 1.
+    Input Example:
+    arr = [1, 2, 4, 6, 3, 7, 8]
+    Expected Output:
+    5
+
+*/
+
+const missingNum = () => {
+    const arr = [1, 2, 4, 6, 3, 7, 8]
+    let lookup = {}
+
+    for(const num of arr ){
+        lookup[num] = true
+    }
+
+
+
+    for (let i = 1; i <= arr.length + 1; i++) {
+        if (!lookup[i]) {
+            return i
+        }
+    }
+}
+
+console.log(missingNum())
 
