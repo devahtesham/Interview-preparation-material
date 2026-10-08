@@ -1236,3 +1236,65 @@ const missingNum = () => {
 
 console.log(missingNum())
 
+/*
+
+Rotate Array by K Steps 
+Write a JavaScript program to rotate an array to the right by k steps without using any built-in functions. 
+Input Example: 
+arr = [1, 2, 3, 4, 5] 
+k = 2
+
+Output:-  [4, 5, 1, 2, 3]
+
+*/
+
+function rotateRightByK() {
+    // rotate array right by k times 
+    const arr = [1, 2, 3, 4, 5]
+    const k = 2
+    const resultant = []   // store k elements
+
+    for (let i = arr.length - k; i < arr.length; i++) {
+        resultant.push(arr[i])
+    }
+
+    for(let i = 0 ; i < arr.length -k ; i++){
+        resultant.push(arr[i])
+    }
+
+    return resultant
+}
+
+console.log(rotateRightByK())
+
+/*
+
+Rotate Array by K Steps 
+Write a JavaScript program to rotate an array to the left by k steps without using any built-in functions. 
+Input Example: 
+arr = [1, 2, 3, 4, 5] 
+k = 2
+
+Output:-  [3, 4, 5, 1, 2]
+
+*/
+
+function rotateLeftByK() {
+    // rotate array left by k times 
+    const arr = [1, 2, 3, 4, 5]
+    const k = 2
+    const resultant = []  // store elements other than k 
+
+    for (let i = k; i < arr.length; i++) {
+        resultant.push(arr[i])
+    }
+
+    for(let i = 0 ; i < k ; i++){
+        resultant.push(arr[i])
+    }
+
+    return resultant
+}
+
+console.log(rotateLeftByK())
+
