@@ -6,6 +6,7 @@
 Optimization in Angular Apps:- 
 - lazy loading
 - Dynamic component loading
+- deferable views
 
 What is zone js in Angular and why angular used this ?
 => its an external third party library used by angular (bundled with Angular means we dont need to download it extrnally ) for track async operations to trigger Change Detection. The async task includes :
