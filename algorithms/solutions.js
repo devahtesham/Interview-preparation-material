@@ -638,8 +638,7 @@ const moveZeroEnd = () => {
 */
 
 
-const oddEvenArrangement = () => {
-    const array =   
+const oddEvenArrangement = (array) => { 
 
     // --------- APPROACH : 01 (when you are not allowed to take new arrays, then you would go with bubble sort)
 
