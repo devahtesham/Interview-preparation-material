@@ -65,3 +65,4 @@ https://medium.com/@bs903944/debounce-and-throttling-what-they-are-and-when-to-u
 40. promise.all VS Promise.allSettled
 41. hashmap and its implementation, application
 42. explain try catch block is synchronous or asynchronous ? and how exception handling behaves in sync and async mode ? role of async await in asynchronous code in try catch block ?
+43. HttpOnly cookie ?
