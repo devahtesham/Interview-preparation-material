@@ -57,14 +57,21 @@ The model searches for patterns or structure without predefined target answers.
 
 #### 3. Reinforcement Learning (RL)
 
-**Key idea: Rewards and penalties**
+**Key idea: agent learn via trial and error and in result it gets Rewards and penalties which update its policy**
 
-An agent learns a policy for selecting actions by interacting with an environment and receiving rewards or penalties.
+Reinforcement Learning (RL) is a machine learning method where an AI program—called an agent—learns to make decisions by trying out different actions in an environment and seeing what happens. Instead of being trained on a fixed set of labeled examples (like supervised learning), the agent learns through trial and error. It receives positive feedback (rewards) for good actions and negative feedback (penalties) for bad ones
 
-- **Goal:** Maximize cumulative reward.
-- **Example:** Training a robot to navigate a maze.
-- **Key concepts:** Agent, environment, state, action, reward, policy.
-- **Applications:** Robotics, game-playing, and some AI training methods.
+
+Core Components of Reinforcement Learning
+
+• Agent: The learner or decision-maker (e.g., a robot, a self-driving car, or a game AI).
+• Environment: The world or system the agent moves around in and interacts with.
+• State: The current situation or position of the agent.
+• Action: Every move or choice the agent can make.
+• Reward: The score, treat, or penalty the environment gives back after an action.
+• Policy: The internal rulebook or strategy the agent uses to decide what action to take next
+
+Its is quite relevance to Agentic AI .
 
 ### Quick comparison
 
