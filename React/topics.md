@@ -74,6 +74,7 @@ A) Both the hook sare used to perform side effects whjen the component mount to 
 useLayoutEffect() run when the component mount but before the browser screen gets updated. it is useful for task like target DOM elements before the screen gets updated
 
 Q) What is meant by profiling in React app and how it is done and what change we feel with and without profiling ?
+Q) What dengerouslySetInnerHtml do ?
 
 Q) what is meant by code splitting ? and how we can implement in ReactJS by using Suspence and React.lazy()
 Q) what is the use of useTransition() and useDeferredValue() in reactJS ?
