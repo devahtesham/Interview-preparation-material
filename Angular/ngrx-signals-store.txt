@@ -9,3 +9,4 @@
     3. create signal store
 
 - you can use "firstValueFrom()" to subscribe an observable inside signal store withMethods() if you want to call any API in this 
+- What are event driven architecture in ngrx angular 

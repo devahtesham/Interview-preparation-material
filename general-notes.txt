@@ -62,3 +62,4 @@ Load code modules dynamically based on user actions to optimize the initial load
 
 ===============
 Difference b/w unknown and any in TS? and what is type narrowing?
+payment gateways integration (payFast ,tabby ,postpay,tamara,checkout.com) . Grab a general overview to clear the interview
