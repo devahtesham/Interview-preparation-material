@@ -283,17 +283,3 @@ Explicit checkpoints requiring approval before actions such as sending sensitive
 
 ---
 
-## Suggested learning order
-
-Given a software-development background, a practical learning sequence is:
-
-1. Python basics for AI.
-2. LLM API integration and structured outputs.
-3. Embeddings and RAG.
-4. Tool calling and API integration.
-5. Agent loops, state management, and memory.
-6. Planning and task decomposition.
-7. Evaluation, tracing, security, and error recovery.
-8. Multi-agent orchestration and advanced agentic workflows.
-
-**Suggested first project:** Build a developer assistant that searches project documentation, inspects API responses, generates SQL queries, and runs approved queries against a test database. This combines familiar software-development skills with the core building blocks of Agentic AI.
