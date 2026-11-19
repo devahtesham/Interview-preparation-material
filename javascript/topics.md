@@ -90,5 +90,6 @@ There are total 7 error types in JS , in which some of are below
 
 48. Concurrency limits in javascript?
 49. What is CSRF and CSRF token implementation in js
+50. What is XSS (Cross site scripting) and XSS token implementation in js
 50. what is idempotancy and its implementation in js
 
