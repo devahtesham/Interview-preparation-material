@@ -25,6 +25,7 @@
 19. Suspense and fallback
 20. Higher Order Components 
 21. Custom hooks
+22. what are stale closures in ReactJS
 
 18. Redux(Simple/toolkit)
     - Why redux?

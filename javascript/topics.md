@@ -41,7 +41,7 @@
 25. Promises and why we use it?
 26. fetch, async, await 
 27. local VS Session storage
-28. What is Scope, Closures, lexical scoping
+28. What is Scope, Closures (with real world debouncing example with timer variable), lexical scoping
 29. prototype
 30. modules (import and export)
 31. spread vs Rest
@@ -67,3 +67,28 @@ https://medium.com/@bs903944/debounce-and-throttling-what-they-are-and-when-to-u
 42. explain try catch block is synchronous or asynchronous ? and how exception handling behaves in sync and async mode ? role of async await in asynchronous code in try catch block ?
 43. HttpOnly cookie ?
 44. Difference b/w polling (with its types), websockets, cron jobs
+45. How many error types are in JS ?
+
+There are total 7 error types in JS , in which some of are below
+    a. Syntax error:-       when you write wrong syntax    (if true {)
+    b. Reference Error:-    when you call a variable that is not declared (console.log(a) but a is not declared)
+    c. Type Error:-         when you perform an invalid operation  (null.name)
+    d. Range Error          value out of range (new Array(-1))
+
+46. what does the output of below code ?
+    console.log('1');
+    setTimeout(() => console.log('2'), 0);
+    Promise.resolve().then(() => console.log('3'));
+    queueMicrotask(() => console.log('4'));
+    (
+    async () => {
+        console.log('5'); 
+        await null; 
+        console.log('6'); }
+    )();
+    console.log('7');
+
+48. Concurrency limits in javascript?
+49. What is CSRF and CSRF token implementation in js
+50. what is idempotancy and its implementation in js
+
